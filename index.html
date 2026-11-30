@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AgriConnect AI — Agriculture Intelligence Platform</title>
+<meta name="description" content="AgriConnect AI: disease screening, weather, live marketplace bidding, expert advice, farm analytics and finance for farmers." />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<section class="auth" id="authScreen">
+  <div class="auth-art">
+    <div class="brand-row"><div class="logo">&#127793;</div><strong>AgriConnect AI</strong></div>
+    <p class="eyebrow">AGRICULTURE INTELLIGENCE PLATFORM</p>
+    <h1>Grow better.<br><em>Farm smarter.</em></h1>
+    <p class="auth-lead">One account for direct farmer-to-market trading, AI crop screening, hyperlocal weather, expert advice and farm finance.</p>
+    <ul class="auth-points">
+      <li>&#127811; Screen crop diseases from a leaf photo</li>
+      <li>&#127782; 7-day field weather advisory</li>
+      <li>&#128200; Transparent live bidding, zero middlemen</li>
+      <li>&#129302; AI assistant that replies in your language</li>
+    </ul>
+    <p class="auth-note">&#127757; Works in your language</p>
+  </div>
+
+  <div class="auth-card">
+    <div class="tabs">
+      <button class="tab active" data-auth-tab="signin">Sign in</button>
+      <button class="tab" data-auth-tab="signup">Create account</button>
+    </div>
+    <h2 id="authTitle">Sign in</h2>
+    <p class="muted" id="authSub">Sign in to your AgriConnect account.</p>
+    <form id="authForm" autocomplete="on">
+      <label class="field"><span>Phone or email</span><input id="authPhone" required placeholder="90000 00001" /></label>
+      <label class="field"><span>Password</span><input id="authPassword" type="password" required placeholder="1234" /></label>
+      <label class="field" id="nameField" hidden><span>Full name</span><input id="authName" placeholder="Your name" /></label>
+      <div class="field"><span>I am a</span>
+        <div class="role-pick" id="rolePick">
+          <button type="button" class="chip active" data-role="farmer">&#129489;&#8205;&#127806; Farmer</button>
+          <button type="button" class="chip" data-role="buyer">&#128722; Buyer</button>
+        </div>
+      </div>
+      <label class="field"><span>Language</span><select id="authLang"></select></label>
+      <p class="err" id="authErr" role="alert"></p>
+      <button class="btn primary wide" type="submit" id="authSubmit">Sign in</button>
+    </form>
+    <p class="demo-label">DEMO ACCOUNTS &middot; PASSWORD 1234</p>
+    <div class="demo-row">
+      <button class="btn ghost sm" data-demo="farmer">&#129489;&#8205;&#127806; Farmer &mdash; 90000 00001</button>
+      <button class="btn ghost sm" data-demo="buyer">&#128722; Buyer &mdash; 90000 00002</button>
+      <button class="btn ghost sm" data-demo="admin">&#128736;&#65039; Admin &mdash; 90000 00003</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= APP ================= -->
+<div class="app hidden" id="appShell">
+  <aside class="side">
+    <div class="side-brand">
+      <span class="logo">&#127793;</span>
+      <div><strong>AgriConnect AI</strong><small>AGRICULTURE INTELLIGENCE PLATFORM</small></div>
+    </div>
+    <nav class="side-nav">
+      <p class="side-label">MENU</p>
+      <button class="side-item active" data-view="dashboard"><span>&#128202;</span>Dashboard</button>
+      <button class="side-item" data-view="disease"><span>&#127811;</span>Crop Disease Detection</button>
+      <button class="side-item" data-view="weather"><span>&#127782;</span>Weather</button>
+      <button class="side-item" data-view="market"><span>&#128722;</span>Marketplace</button>
+      <button class="side-item" data-view="experts"><span>&#128105;&#8205;&#127806;</span>Expert Connect</button>
+      <button class="side-item" data-view="analytics"><span>&#128200;</span>Farm Analytics</button>
+      <button class="side-item" data-view="finance"><span>&#128176;</span>Financial Support</button>
+      <p class="side-label">WORKSPACE</p>
+      <button class="side-item" data-view="farmer" data-roles="farmer,admin"><span>&#129346;</span>Farmer Dashboard</button>
+      <button class="side-item" data-view="buyer" data-roles="buyer,admin"><span>&#128179;</span>Buyer &amp; Wallet</button>
+      <button class="side-item" data-view="store"><span>&#128668;</span>Agri-Tools Store</button>
+      <button class="side-item" data-view="intel"><span>&#128225;</span>Market Intel</button>
+      <button class="side-item" data-view="admin" data-roles="admin"><span>&#128736;&#65039;</span>Admin</button>
+    </nav>
+    <button class="side-weather" id="sideWeather" data-view="weather"><span>&#9925;</span><strong>--&deg;C</strong><small>Loading&hellip;</small></button>
+    <p class="side-note">&#128274; Zero registration fees &middot; Direct trade</p>
+  </aside>
+
+  <div class="content">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">AGRICULTURE INTELLIGENCE PLATFORM</p>
+        <h1 id="pageTitle">Dashboard</h1>
+      </div>
+      <div class="top-actions">
+        <select id="topLang" aria-label="Language"></select>
+        <button class="user-pill" id="userPill"><span id="userAvatar">&#129489;&#8205;&#127806;</span><span id="userName">Farmer</span><small id="userRole">Farmer</small>&#9662;</button>
+        <div class="user-menu hidden" id="userMenu">
+          <button id="logoutBtn">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="view active" id="view-dashboard">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow light">WELCOME TO AGRICONNECT AI</p>
+            <h2>Grow better. Farm smarter.</h2>
+            <p>Your smart farming companion for healthier crops, better decisions and a brighter harvest.</p>
+            <button class="btn gold" data-view="disease">Explore AI tools &rarr;</button>
+          </div>
+          <div class="hero-leaf">&#127811;</div>
+        </div>
+
+        <div class="stats" id="dashStats"></div>
+
+        <div class="section-head">
+          <h3>Your Farming Tools</h3>
+          <p>Explore services designed to support your farming journey.</p>
+        </div>
+        <div class="tools" id="dashTools"></div>
+
+        <div class="ai-cta">
+          <span class="ai-cta-icon">&#129302;</span>
+          <div>
+            <h3>AgriConnect AI Assistant</h3>
+            <p>Ask about crop prices, weather, disease, loans or bids &mdash; it understands and replies in your language.</p>
+          </div>
+          <button class="btn primary" onclick="toggleAI(true)">Start chatting &rarr;</button>
+        </div>
+      </section>
+      <section class="view" id="view-disease">
+        <div class="section-head"><h3>Crop Disease Detection</h3><p>Upload a leaf photo and tick the symptoms you see. Screening runs on your device.</p></div>
+        <div class="split">
+          <div class="card">
+            <div class="upload" id="leafDrop">
+              <input type="file" id="leafPhoto" accept="image/*" hidden />
+              <p class="upload-icon">&#128247;</p>
+              <strong>Upload a leaf photo</strong>
+              <small>JPG or PNG &middot; taken in daylight</small>
+              <button class="btn primary sm" type="button" onclick="document.getElementById('leafPhoto').click()">Choose photo</button>
+            </div>
+            <img id="leafPreview" class="photo-preview hidden" alt="Leaf preview" />
+            <p class="muted mt">Select the symptoms you can see</p>
+            <div class="checks" id="symptomList"></div>
+            <button class="btn primary wide mt" onclick="analyzeLeaf()">Analyse crop</button>
+          </div>
+          <div class="card">
+            <h4>Diagnosis</h4>
+            <div id="diseaseResult" class="empty">No scan yet &mdash; upload a leaf and analyse.</div>
+            <h4 class="mt">Recent scans</h4>
+            <div id="scanHistory" class="list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-weather">
+        <div class="section-head"><h3>Weather</h3><p>Seven-day hyperlocal forecast from Open-Meteo with field advice.</p></div>
+        <div class="filters">
+          <label class="field"><span>Location</span><select id="weatherCity"></select></label>
+          <button class="btn primary sm" onclick="loadWeather(document.getElementById('weatherCity').value)">Update forecast</button>
+        </div>
+        <div class="split">
+          <div class="card" id="weatherNow"></div>
+          <div class="card"><h4>Field advisory</h4><div id="advisory" class="list"></div></div>
+        </div>
+        <div class="card mt"><h4>7-day outlook</h4><div class="forecast" id="forecast"></div></div>
+      </section>
+
+      <section class="view" id="view-market">
+        <div class="section-head"><h3>Marketplace</h3><p>Direct farmer-to-buyer trade. Place a bid on any open listing.</p></div>
+        <div class="filters">
+          <input id="marketSearch" placeholder="Search crop or district" oninput="renderMarketplace()" />
+          <select id="marketSort" onchange="renderMarketplace()">
+            <option value="new">Newest first</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+          </select>
+        </div>
+        <div class="grid grid-3" id="marketGrid"></div>
+      </section>
+
+      <section class="view" id="view-experts">
+        <div class="section-head"><h3>Expert Connect</h3><p>Agronomists, plant pathologists and market advisors.</p></div>
+        <div class="grid grid-3" id="expertGrid"></div>
+        <div class="card mt"><h4>Your consultations</h4><div id="consultList" class="list"></div></div>
+      </section>
+
+      <section class="view" id="view-analytics">
+        <div class="section-head"><h3>Farm Analytics</h3><p>Revenue, yield and soil health across your plots.</p></div>
+        <div class="stats" id="analyticsStats"></div>
+        <div class="split mt">
+          <div class="card"><h4>Revenue by month (&#8377;)</h4><div class="bars" id="revenueChart"></div></div>
+          <div class="card"><h4>Yield by plot (quintal)</h4><div class="bars" id="yieldChart"></div></div>
+        </div>
+        <div class="card mt"><h4>Soil health</h4><div class="table-wrap"><table id="soilTable"></table></div></div>
+      </section>
+      <section class="view" id="view-finance">
+        <div class="section-head"><h3>Financial Support</h3><p>Government schemes, crop loans and subsidies in one place.</p></div>
+        <div class="grid grid-3" id="schemeGrid"></div>
+        <div class="split mt">
+          <div class="card">
+            <h4>EMI calculator</h4>
+            <label class="field"><span>Loan amount (&#8377;)</span><input id="loanAmt" type="number" value="100000" min="1000" /></label>
+            <label class="field"><span>Interest rate (% a year)</span><input id="loanRate" type="number" value="7" step="0.1" /></label>
+            <label class="field"><span>Tenure (months)</span><input id="loanMonths" type="number" value="24" min="1" /></label>
+            <button class="btn primary wide mt" onclick="calcEMI()">Calculate EMI</button>
+            <div class="emi-out" id="emiOut">Enter your loan details.</div>
+          </div>
+          <div class="card"><h4>My applications</h4><div id="appList" class="list"></div></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-farmer">
+        <div class="section-head"><h3>Farmer Dashboard</h3><p>List your produce with a photo and manage incoming bids.</p></div>
+        <div class="split">
+          <div class="card">
+            <h4>List new produce</h4>
+            <form id="listingForm" onsubmit="addListing(event)">
+              <label class="field"><span>Crop</span><input id="newCrop" required placeholder="Tomato (hybrid)" /></label>
+              <div class="row-2">
+                <label class="field"><span>Quantity (kg)</span><input id="newQty" type="number" min="1" required /></label>
+                <label class="field"><span>Min price (&#8377;/kg)</span><input id="newPrice" type="number" min="1" required /></label>
+              </div>
+              <label class="field"><span>Location</span><input id="newLoc" required placeholder="Shivamogga" /></label>
+              <label class="field"><span>Photo of the crop</span><input id="newProdPhoto" type="file" accept="image/*" /></label>
+              <img id="newProdPhotoPreview" class="photo-preview hidden" alt="Crop preview" />
+              <button class="btn primary wide" type="submit">Publish listing</button>
+            </form>
+          </div>
+          <div class="card"><h4>Bids on your produce</h4><div id="bidsForMe" class="list"></div></div>
+        </div>
+        <div class="card mt"><h4>My listings</h4><div class="table-wrap"><table id="myListings"></table></div></div>
+      </section>
+
+      <section class="view" id="view-buyer">
+        <div class="section-head"><h3>Buyer &amp; Wallet</h3><p>Fund your wallet, place bids and track settlements.</p></div>
+        <div class="stats" id="buyerStats"></div>
+        <div class="split mt">
+          <div class="card">
+            <h4>Add funds</h4>
+            <label class="field"><span>Amount (&#8377;)</span><input id="topupAmt" type="number" min="100" value="10000" /></label>
+            <button class="btn primary wide" onclick="topUp()">Add to wallet</button>
+            <p class="muted mt">Demo wallet &mdash; no real payment is taken.</p>
+          </div>
+          <div class="card"><h4>My bids</h4><div id="myBids" class="list"></div></div>
+        </div>
+        <div class="card mt"><h4>Equipment listed for sale</h4><p class="muted">Sell your own machinery or buy from other farmers.</p>
+          <form id="equipForm" onsubmit="addEquipment(event)" class="mt">
+            <div class="filters">
+              <label class="field"><span>Name</span><input id="equipName" required placeholder="24 HP mini tiller" /></label>
+              <label class="field"><span>Price (&#8377;)</span><input id="equipPrice" type="number" min="1" required /></label>
+              <label class="field"><span>Max points discount</span><input id="equipPts" type="number" min="0" value="0" /></label>
+              <label class="field"><span>Photo</span><input id="equipPhoto" type="file" accept="image/*" /></label>
+            </div>
+            <img id="equipPhotoPreview" class="photo-preview hidden" alt="Equipment preview" />
+            <button class="btn green" type="submit">List equipment</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="view" id="view-store">
+        <div class="section-head"><h3>Agri-Tools Store</h3><p>Redeem reward points against farm equipment and inputs.</p></div>
+        <div class="card"><div class="store-head"><span>Your points</span><strong id="storePoints">0 pts</strong></div></div>
+        <div class="grid grid-3 mt" id="storeGrid"></div>
+      </section>
+
+      <section class="view" id="view-intel">
+        <div class="section-head"><h3>Market Intel</h3><p>Today&rsquo;s mandi rates across districts, per kilogram.</p></div>
+        <div class="card"><div class="table-wrap"><table id="intelTable"></table></div></div>
+      </section>
+
+      <section class="view" id="view-admin">
+        <div class="section-head"><h3>Admin</h3><p>Accounts, listings and platform activity.</p></div>
+        <div class="stats" id="adminStats"></div>
+        <div class="card mt"><h4>Registered accounts</h4><div class="table-wrap"><table id="userTable"></table></div></div>
+      </section>
+    </main>
+
+    <footer class="foot">AgriConnect AI &middot; Agriculture Intelligence Platform<br><small>Direct farmer-to-market trading &middot; Built for every language</small></footer>
+  </div>
+</div>
+
+<!-- ================= AI ASSISTANT ================= -->
+<button class="ai-fab" id="aiFab" onclick="toggleAI()">&#129302; <span>AI Agri-Assistant</span></button>
+<div class="ai-panel" id="aiPanel" role="dialog" aria-label="AI assistant">
+  <div class="ai-head">
+    <div class="ai-title"><span class="dot"></span><div><strong>AgriConnect AI</strong><small id="aiLangTag">Any language</small></div></div>
+    <div class="ai-head-actions">
+      <button class="icon-btn" id="aiVoice" title="Speak replies">&#128266;</button>
+      <button class="icon-btn" onclick="toggleAI(false)" aria-label="Close">&#10005;</button>
+    </div>
+  </div>
+  <div class="ai-messages" id="aiMessages"></div>
+  <div class="ai-chips" id="aiChips"></div>
+  <div class="ai-input">
+    <input id="aiUserInput" placeholder="Ask about prices, weather, disease&hellip;" onkeydown="if(event.key==='Enter'){sendAI()}" />
+    <button class="icon-btn mic" id="aiMic" onclick="startVoice()" title="Speak your question">&#127908;</button>
+    <button class="icon-btn send" onclick="sendAI()" title="Send">&#10148;</button>
+  </div>
+</div>
+
+<div class="modal-back hidden" id="modalBack"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script src="js/assistant.js"></script>
+</body>
+</html>
