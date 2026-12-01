@@ -2,3 +2,4 @@
 .server.pid
 .DS_Store
 Thumbs.db
+dist/
