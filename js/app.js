@@ -155,11 +155,13 @@ function placeBid(ev, listingId) {
   const l = state.listings.find(x => x.id === listingId);
   if (!l || !amount || !qty) return;
   if (state.points[session.id] === undefined) state.points[session.id] = 0;
-  state.bids.push({
+  const bid = {
     id: "b" + Date.now(), listingId, buyerId: session.id, buyerName: session.name,
     amount, qty, status: "pending", created: new Date().toISOString()
-  });
+  };
+  state.bids.push(bid);
   saveState();
+  if (typeof syncPushBid === "function") syncPushBid(bid);
   closeModal();
   showToast("Bid placed — " + money(amount) + "/kg for " + qty + " kg.");
   renderMarketplace();
@@ -202,6 +204,7 @@ function decideBid(bidId, status) {
     bid.status = "accepted";
   }
   saveState();
+  if (typeof syncPushBid === "function") state.bids.filter(b => b.listingId === bid.listingId).forEach(syncPushBid);
   renderFarmer();
   renderDashboard();
   showToast(status === "accepted" ? "Bid accepted — +50 points." : "Bid rejected.");
@@ -215,12 +218,14 @@ function addListing(ev) {
   const district = document.getElementById("newLoc").value.trim();
   const photo = pendingPhotos.listing || "";
   if (!crop || !qty || !minPrice) return;
-  state.listings.push({
+  const listing = {
     id: "l" + Date.now(), crop, qty, minPrice, district,
     farmerId: session.id, farmerName: session.name, photo, created: new Date().toISOString()
-  });
+  };
+  state.listings.push(listing);
   state.points[session.id] = (state.points[session.id] || 0) + 25;
   saveState();
+  if (typeof syncPushListing === "function") syncPushListing(listing);
   pendingPhotos.listing = "";
   ev.target.reset();
   const preview = document.getElementById("newProdPhotoPreview");
@@ -652,6 +657,8 @@ function renderAdmin() {
 function initApp() {
   if (initApp.done) { renderAll(); return; }
   initApp.done = true;
+
+  if (typeof initSync === "function") initSync();
 
   wirePhoto("newProdPhoto", "newProdPhotoPreview", "listing");
   wirePhoto("equipPhoto", "equipPhotoPreview", "equip");
